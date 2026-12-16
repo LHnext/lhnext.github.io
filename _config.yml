@@ -1,0 +1,47 @@
+title: LH.next
+tagline: Diagnose, Reverse Engineering & Schulungen im VW-Konzern
+description: >-
+  Diagnose, Reverse Engineering und Steuergeräte-Codierung für den
+  Volkswagen-Konzern: SFD/SFD2-Freischaltung, VCDS-/VCP-gestützte Diagnose
+  und Schulungen.
+url: "https://www.lhnext.de"
+baseurl: ""
+lang: de
+author:
+  name: Nils Wiesmann
+
+# GitHub-Pages-zugelassene Plugins
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Blogbeiträge: /blog/<slug>/ (einzelne Beiträge können per front-matter eigenen permalink setzen)
+permalink: /blog/:title/
+
+# Portfolio-Themenseiten als Collection (für das SEO-Konzept vorbereitet)
+collections:
+  portfolio:
+    output: true
+    permalink: /portfolio/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: portfolio
+    values:
+      layout: post
+
+# Nicht ins gebaute Site übernehmen (Repo-Dokumente, Build-Tooling)
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - README.md
+  - ROADMAP.md
+  - .claude
