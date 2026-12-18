@@ -152,9 +152,15 @@
     <div class="container">
       <span class="tag">Anfrage</span>
       <h2>Leistung anfragen</h2>
-      <p>Formular ausfüllen — beim Absenden öffnet sich dein E-Mail-Programm mit einer vorausgefüllten, unverbindlichen Anfrage an uns. Es werden keine Daten über die Website an einen Server übertragen (siehe <a href="datenschutz.html">Datenschutzerklärung</a>).</p>
+      <p>Formular ausfüllen und absenden — deine Angaben gehen über unseren Formular-Dienstleister <strong>Web3Forms</strong> direkt bei uns ein, du bekommst sofort die Bestätigung „Anfrage gesendet“. Ist JavaScript deaktiviert oder der Dienst gestört, öffnet sich stattdessen dein E-Mail-Programm mit einer vorausgefüllten Anfrage. Details zur Verarbeitung: <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
 
-      <form id="requestForm" class="booking-form" data-reveal-enc="bGhuZXh0NTkzNDhAZ21haWwuY29tLGxoY29kaW5nNTkzNDhAZ21haWwuY29t">
+      <form id="requestForm" class="booking-form" action="https://api.web3forms.com/submit" method="POST" data-reveal-enc="bGhuZXh0NTkzNDhAZ21haWwuY29tLGxoY29kaW5nNTkzNDhAZ21haWwuY29t">
+        <!-- Web3Forms: DEN FOLGENDEN PLATZHALTER DURCH DEINEN ECHTEN ACCESS-KEY ERSETZEN (kostenlos auf web3forms.com, Key kommt per E-Mail). Solange der Platzhalter steht, nutzt das Formular automatisch den mailto-Fallback. -->
+        <input type="hidden" name="access_key" value="DEIN-WEB3FORMS-ACCESS-KEY">
+        <input type="hidden" name="subject" value="Neue Anfrage über lhnext.de">
+        <input type="hidden" name="from_name" value="LH.next Website">
+        <!-- Honeypot gegen Spam-Bots: bleibt für echte Nutzer leer/unsichtbar -->
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <div class="form-row form-row-full" id="cartSummaryRow" hidden>
           <label>Ausgewählte Leistungen (Warenkorb)</label>
           <ul id="cartSummaryList" class="cart-summary-list"></ul>
@@ -200,9 +206,11 @@
         </div>
         <input type="hidden" id="cartItemsField" name="cartItems" value="">
         <div class="form-row form-row-full">
-          <button type="submit" class="btn btn-primary">Anfrage per E-Mail senden</button>
+          <button type="submit" class="btn btn-primary">Anfrage senden</button>
         </div>
       </form>
+
+      <p id="formStatus" class="form-status" role="status" aria-live="polite" hidden></p>
 
       <div class="contact-card">
         <div class="contact-row">

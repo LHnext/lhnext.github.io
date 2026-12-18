@@ -127,15 +127,67 @@ if (requestForm) {
       `Nachricht:\n${message}\n\n` +
       `Hinweis: Dies ist eine unverbindliche Anfrage, kein verbindlicher Auftrag.`;
 
-    let recipients;
-    try {
-      recipients = atob(requestForm.getAttribute("data-reveal-enc"));
-    } catch (e) {
+    // Fallback: vorausgefüllte E-Mail über das Mailprogramm des Kunden.
+    function sendMailto() {
+      let recipients;
+      try {
+        recipients = atob(requestForm.getAttribute("data-reveal-enc"));
+      } catch (e) {
+        return;
+      }
+      window.location.href =
+        `mailto:${recipients}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    const status = document.getElementById("formStatus");
+    function showStatus(text, ok) {
+      if (!status) return;
+      status.textContent = text;
+      status.hidden = false;
+      status.classList.toggle("form-status-ok", !!ok);
+      status.classList.toggle("form-status-err", !ok);
+    }
+    function showSent() {
+      requestForm.hidden = true;
+      showStatus("Anfrage gesendet — wir melden uns zeitnah bei dir. Danke!", true);
+    }
+
+    // Versand über Web3Forms, sofern ein echter Access-Key hinterlegt ist;
+    // sonst (oder bei einer Störung) Rückfall auf mailto.
+    const accessKey = (data.get("access_key") || "").toString().trim();
+    const keyLooksReal = accessKey && !accessKey.startsWith("DEIN-");
+    if (!keyLooksReal) {
+      sendMailto();
       return;
     }
 
-    window.location.href =
-      `mailto:${recipients}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const payload = Object.fromEntries(data.entries());
+    payload.subject = subject;
+    payload.from_name = name || "LH.next Anfrage";
+    payload.replyto = email;
+    if (cartItems) payload.cartItems = cartItems;
+
+    const submitBtn = requestForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+    })
+      .then((r) => r.json())
+      .then((j) => {
+        if (j && j.success) {
+          showSent();
+        } else {
+          if (submitBtn) submitBtn.disabled = false;
+          sendMailto();
+        }
+      })
+      .catch(() => {
+        if (submitBtn) submitBtn.disabled = false;
+        sendMailto();
+      });
   });
 }
 
