@@ -5,8 +5,8 @@
       <a href="{{ '/ueber-uns.html' | relative_url }}">Über uns</a>
       <a href="{{ '/werkzeuge.html' | relative_url }}">Werkzeuge</a>
       <a href="{{ '/shop.html' | relative_url }}">Leistungen &amp; Preise</a>
-      <a href="{{ '/portfolio.html' | relative_url }}">Portfolio</a>
-      <a href="{{ '/blog.html' | relative_url }}"{% if page.layout == 'post' %} aria-current="page"{% endif %}>Blog</a>
+      <a href="{{ '/portfolio.html' | relative_url }}"{% if page.nav == 'portfolio' or page.layout == 'leistung' %} aria-current="page"{% endif %}>Portfolio</a>
+      <a href="{{ '/blog.html' | relative_url }}">Blog</a>
       <a href="{{ '/index.html#kontakt' | relative_url }}" class="nav-cta">Kontakt</a>
     </nav>
     <button type="button" id="themeToggle" class="theme-toggle">Light Mode</button>

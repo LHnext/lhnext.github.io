@@ -1,13 +1,11 @@
 ---
-layout: post
+layout: leistung
 title: "Subwoofer-Regler im Audi freischalten – Audi Sound System (PR 9VD)"
 description: "Hol mehr aus deinem Audi Sound System (PR 9VD): eigener Subwoofer-Regler im MMI – neben Höhen und Bässen. Für MHI2, MHS2 und MIB3. Jetzt anfragen bei LH.next."
-date: 2026-12-16
-author: Nils Wiesmann
-categories: [Codierung]
-tags: [Audi, Subwoofer, 9VD, MHI2, MHS2, MIB3]
+summary: "Eigener Subwoofer-Regler im MMI – neben Höhen und Bässen. Für Audi mit Audi Sound System (PR 9VD) und MHI2, MHS2 oder MIB3, ohne Umbau."
+order: 6
+tags: [Audi, Subwoofer, 9VD]
 image: /assets/img/portfolio/audi-a3-8v-subwoofer-regler.jpg
-permalink: /blog/subwoofer-regler-audi-9vd/
 ---
 
 Dein Audi mit **Audi Sound System (PR 9VD)** hat einen Subwoofer an Bord – aber im MMI kannst du ihn nicht separat einstellen. Serienmäßig gibt es im Klang-Menü nur **Höhen** und **Bässe**. Wir holen für dich den **Subwoofer-Regler** ins MMI: ab dann stellst du den Tiefbass genau so ein, wie du ihn haben willst.
@@ -74,8 +72,3 @@ Nur den neuen Regler im Klang-Menü. Alles andere bleibt wie ab Werk.
 
 **Welche Audi gehen?**
 Audi mit Audi Sound System (9VD) und MHI2, MHS2 oder MIB3. Modell oder FIN nennen – wir prüfen es kostenlos.
-
-<div class="hero-actions">
-  <a href="{{ '/shop.html' | relative_url }}#anfrage" class="btn btn-primary">Jetzt Anfrage stellen</a>
-  <a href="{{ '/index.html#kontakt' | relative_url }}" class="btn btn-ghost">Kontakt</a>
-</div>

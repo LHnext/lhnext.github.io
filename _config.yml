@@ -15,10 +15,8 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 
-# Blogbeiträge: /blog/<slug>/ (einzelne Beiträge können per front-matter eigenen permalink setzen)
-permalink: /blog/:title/
-
-# Portfolio-Themenseiten als Collection (für das SEO-Konzept vorbereitet)
+# Portfolio-Leistungen als Jekyll-Collection: /portfolio/<name>/
+# Blog bleibt bewusst statisches HTML (keine posts-Collection).
 collections:
   portfolio:
     output: true
@@ -27,14 +25,9 @@ collections:
 defaults:
   - scope:
       path: ""
-      type: posts
-    values:
-      layout: post
-  - scope:
-      path: ""
       type: portfolio
     values:
-      layout: post
+      layout: leistung
 
 # Nicht ins gebaute Site übernehmen (Repo-Dokumente, Build-Tooling)
 exclude:
