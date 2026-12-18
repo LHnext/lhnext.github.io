@@ -794,3 +794,21 @@ a { color: var(--accent); text-decoration: none; }
   border-radius: 6px;
   padding: 1px 6px;
 }
+
+/* Formular-Statusmeldung (Web3Forms-Versand) */
+.form-status {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+.form-status-ok {
+  background: rgba(40, 167, 69, 0.12);
+  border: 1px solid rgba(40, 167, 69, 0.4);
+  color: var(--text);
+}
+.form-status-err {
+  background: rgba(220, 53, 69, 0.12);
+  border: 1px solid rgba(220, 53, 69, 0.4);
+  color: var(--text);
+}
